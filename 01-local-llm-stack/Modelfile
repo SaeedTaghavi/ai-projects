@@ -1,0 +1,5 @@
+# A local variant of qwen3:4b with a smaller context window.
+# The GGUF from Hugging Face sets num_ctx 40960, which overrides
+# OLLAMA_CONTEXT_LENGTH and reserves ~9 GB of VRAM for the KV cache.
+FROM qwen3:4b
+PARAMETER num_ctx 8192

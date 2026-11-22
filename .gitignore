@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.venv/
+# local secrets; copy .env.example to .env in each project
+.env
