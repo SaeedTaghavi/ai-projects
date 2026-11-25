@@ -14,6 +14,54 @@ projects in this repository, this one is plain Python, not a Docker stack.
 
 Blog post: [Fine-tuning a small language model: routing support tickets with QLoRA](https://saeedtaghavi.github.io/writing/llm-fine-tuning-ticket-routing/)
 
+## How it works
+
+```mermaid
+flowchart TD
+    hf[("Hugging Face<br/>customer-support-tickets<br/>61,765 tickets")] --> f1
+
+    subgraph prep["prepare_data.py"]
+        direction TB
+        f1["keep English, drop exact duplicates<br/>23,664 tickets"] --> f2["TF-IDF cosine similarity<br/>link pairs at ≥ 0.6<br/>12,480 groups"]
+        f2 --> f3["split by whole groups"]
+    end
+
+    f3 --> train[("train.jsonl<br/>22,964")]
+    f3 --> val[("val.jsonl<br/>200")]
+    f3 --> test[("test.jsonl<br/>500")]
+    f1 -.-> rnd[("random split<br/>only for the leak check")]
+
+    model[("Qwen2.5-3B-Instruct<br/>4-bit NF4, frozen")]
+
+    train --> base["baselines.py<br/>majority label<br/>TF-IDF + logistic regression"]
+    rnd -.-> base
+    train --> qlora["train.py<br/>QLoRA, loss on the JSON only<br/>first N tickets: 100 · 300 · 1,000 · 3,000"]
+    val --> qlora
+    model --> qlora
+    qlora --> ad[("runs/nN/adapter<br/>LoRA r = 16, 30 M params")]
+
+    model --> zs["evaluate.py<br/>no adapter (zero-shot)"]
+    model --> ev["evaluate.py<br/>with adapter, greedy decoding"]
+    ad --> ev
+
+    test --> base
+    test --> zs
+    test --> ev
+
+    base --> res[("results/<br/>metrics + every raw answer")]
+    zs --> res
+    ev --> res
+
+    res --> cmp["compare.py<br/>McNemar tests"]
+    res --> plt["plots.py<br/>5 figures"]
+```
+
+One 4-bit base model serves both training and evaluation; only the small
+adapter changes with the size of the training set. Every model is scored on
+the same 500 test tickets, and `compare.py` and `plots.py` read only from
+`results/`. The dotted path is a plain random split, kept only to measure the
+leak described below.
+
 ## Results
 
 All on the same 500 test tickets, which share no near-duplicates with the
