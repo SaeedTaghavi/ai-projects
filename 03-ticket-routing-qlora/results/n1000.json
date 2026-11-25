@@ -1,0 +1,16 @@
+{
+  "n": 500,
+  "valid_json": 1.0,
+  "valid_labels": 1.0,
+  "type_acc": 0.808,
+  "type_macro_f1": 0.7877624350593472,
+  "queue_acc": 0.396,
+  "queue_macro_f1": 0.22829968156710628,
+  "priority_acc": 0.434,
+  "priority_macro_f1": 0.32328286459997874,
+  "all_three": 0.174,
+  "name": "n1000",
+  "adapter": "runs/n1000/adapter",
+  "split": "test",
+  "seconds": 74.2
+}

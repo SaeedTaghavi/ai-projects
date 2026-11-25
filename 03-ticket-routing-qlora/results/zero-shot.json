@@ -1,0 +1,16 @@
+{
+  "n": 500,
+  "valid_json": 1.0,
+  "valid_labels": 0.868,
+  "type_acc": 0.552,
+  "type_macro_f1": 0.4787855163005826,
+  "queue_acc": 0.26,
+  "queue_macro_f1": 0.15407011836648127,
+  "priority_acc": 0.41,
+  "priority_macro_f1": 0.2888356010597692,
+  "all_three": 0.082,
+  "name": "zero-shot",
+  "adapter": null,
+  "split": "test",
+  "seconds": 44.5
+}

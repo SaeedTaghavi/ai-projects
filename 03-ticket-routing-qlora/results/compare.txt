@@ -1,0 +1,5 @@
+ QLoRA 3,000  18.8%  vs  no training     8.2%   only first right  78, only second  25   p = 0.000
+ QLoRA 3,000  18.8%  vs  TF-IDF 3,000   10.4%   only first right  73, only second  31   p = 0.000
+ QLoRA 3,000  18.8%  vs  TF-IDF 22,964  14.2%   only first right  72, only second  49   p = 0.045
+ QLoRA 1,000  17.4%  vs  TF-IDF 22,964  14.2%   only first right  66, only second  50   p = 0.163
+ QLoRA 3,000  18.8%  vs  QLoRA 1,000    17.4%   only first right  29, only second  22   p = 0.401

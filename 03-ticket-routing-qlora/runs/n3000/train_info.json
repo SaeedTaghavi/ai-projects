@@ -1,0 +1,9 @@
+{
+  "n_train": 3000,
+  "epochs": 2,
+  "lr": 0.0002,
+  "rank": 16,
+  "effective_batch": 16,
+  "minutes": 25.9,
+  "peak_gpu_gb": 5.03
+}
