@@ -3,7 +3,7 @@
 A private chat assistant on one machine. Ollama runs the model on the GPU, Open WebUI is
 the chat interface, and nginx is the only service with an open port.
 
-Blog post: [Running a language model locally: Ollama, Open WebUI and nginx](https://saeedtaghavi.github.io/writing/local-llm-stack/)
+Blog post: [Running a language model locally: Ollama, Open WebUI and nginx](https://saeedtaghavi.xyz/blog/local-llm-stack/)
 
 ```mermaid
 flowchart LR

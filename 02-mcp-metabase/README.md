@@ -6,7 +6,7 @@ That means discovering tables and running queries through Metabase's built-in
 [MCP server](https://www.metabase.com/docs/latest/ai/mcp), over OAuth, behind the guide's
 nginx reverse proxy.
 
-Blog post: [MCP on one machine: local models, Metabase and an nginx proxy](https://saeedtaghavi.github.io/writing/local-llms-metabase-mcp/)
+Blog post: [MCP on one machine: local models, Metabase and an nginx proxy](https://saeedtaghavi.xyz/blog/local-llms-metabase-mcp/)
 
 ```mermaid
 flowchart LR

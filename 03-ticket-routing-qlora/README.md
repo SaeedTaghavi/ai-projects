@@ -12,7 +12,7 @@ It is compared with the same model before training and with a TF-IDF +
 logistic regression classifier trained on the same tickets. Unlike the other
 projects in this repository, this one is plain Python, not a Docker stack.
 
-Blog post: [Fine-tuning a small language model: routing support tickets with QLoRA](https://saeedtaghavi.github.io/writing/llm-fine-tuning-ticket-routing/)
+Blog post: [Fine-tuning a small language model: routing support tickets with QLoRA](https://saeedtaghavi.xyz/blog/llm-fine-tuning-ticket-routing/)
 
 ## How it works
 
