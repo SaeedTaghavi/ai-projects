@@ -1,0 +1,2 @@
+# Tools for testing the running service. Not needed to run it.
+locust==2.48.0
