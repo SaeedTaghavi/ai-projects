@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 # local secrets; copy .env.example to .env in each project
 .env
+.ipynb_checkpoints/
+# local port overrides, see 04-running-a-benchmark/README.md
+compose.override.yml
