@@ -115,25 +115,88 @@ The labels are noisy. Some tickets sit in queues that do not match their
 text, so no model reaches 100 %, and the classical baseline shows where the
 ceiling roughly is.
 
-## Run it
+## Setup
 
-Tested on Windows 11 with an RTX 4070 (12 GB), Python 3.13 and CUDA 12.8
-wheels. A GPU with 8 GB should be enough. Linux works the same; only the venv
-activation differs.
+Developed on Windows 11 with an RTX 4070 with 12 GB, Python 3.13 and the
+CUDA 12.8 build of PyTorch. The environment was also built in WSL 2 with
+Python 3.12. A GPU with 8 GB should be enough.
+
+You need:
+
+- Python 3.12 or 3.13
+- An NVIDIA GPU with a current driver. A separate CUDA install is not needed,
+  because the PyTorch wheel brings its own CUDA libraries.
+- Free disk space: about 6 GB for the model, which goes into the Hugging Face
+  cache, and several more for the environment, most of it PyTorch.
+
+### 1. Get the code
 
 ```bash
 git clone https://github.com/SaeedTaghavi/ai-projects.git
 cd ai-projects/03-ticket-routing-qlora
-python -m venv .venv
-.venv\Scripts\activate                 # Linux: source .venv/bin/activate
-pip install torch --index-url https://download.pytorch.org/whl/cu128
-pip install -r requirements.txt
+```
 
+### 2. Create and activate the environment
+
+The environment lives in `.venv` inside this folder and is not committed.
+
+In Linux or WSL:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+In Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+The prompt then starts with `(.venv)`. Activate it again in every new
+terminal.
+
+### 3. Install PyTorch first, then the rest
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install -r requirements.txt
+```
+
+The order matters. PyTorch with CUDA comes from its own index. If
+`requirements.txt` is installed first, pip takes PyTorch from PyPI, and on
+Windows that build has no GPU support.
+
+### 4. Check the GPU
+
+```bash
+python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+```
+
+This should print something like `2.11.0+cu128 True NVIDIA GeForce RTX 4070`.
+
+### Troubleshooting
+
+| Symptom | Cause and fix |
+|---|---|
+| PowerShell says running scripts is disabled when you activate | Run `Set-ExecutionPolicy -Scope Process RemoteSigned` in that terminal, then activate again. |
+| The check prints `False`, or the version ends in `+cpu` | The CPU build of PyTorch was installed. Run `python -m pip uninstall torch`, then repeat the `torch` line of step 3. |
+| `pip` or another command fails with `Fatal error in launcher` | The project folder was moved or renamed after the environment was created. A venv stores its own absolute path. Delete `.venv` and repeat steps 2 and 3. |
+| The install ends with a red dependency conflict that names `torchvision` or `numba` | The venv was created with `--system-site-packages` and sees packages from outside. Delete `.venv` and create it without that option. |
+| A venv made in Windows does not activate in WSL, or the other way round | An environment belongs to the system that created it. Create one per system, or use one system only. |
+
+## Run it
+
+With the environment active, in bash:
+
+```bash
 python prepare_data.py                 # data/train|val|test.jsonl
 python baselines.py                    # majority and TF-IDF, seconds
 python evaluate.py --name zero-shot    # the base model, no training
 
-for n in 100 300 1000 3000; do         # PowerShell: foreach ($n in 100,300,1000,3000) { ... }
+for n in 100 300 1000 3000; do
   python train.py --n-train $n
   python evaluate.py --name n$n --adapter runs/n$n/adapter
 done
@@ -142,12 +205,34 @@ python compare.py                      # paired significance tests
 python plots.py                        # results/figures/*.png
 ```
 
+In PowerShell only the loop is written differently:
+
+```powershell
+foreach ($n in 100, 300, 1000, 3000) {
+    python train.py --n-train $n
+    python evaluate.py --name "n$n" --adapter "runs/n$n/adapter"
+}
+```
+
 The first run downloads the model, about 6 GB, into the Hugging Face cache.
+Training takes 4 minutes on 100 tickets and 26 minutes on 3,000 on the
+RTX 4070.
+
+## Walk-through notebook
+
+`walkthrough.ipynb` follows one test ticket through the same code, one step
+per cell: the record, the prompt, the model's raw answer, parsing and
+scoring. Nothing is trained in it. Start it with the environment active:
+
+```bash
+jupyter lab
+```
 
 ## Files
 
 | File | What it does |
 |---|---|
+| `walkthrough.ipynb` | One ticket, step by step; start here to understand the code |
 | `common.py` | Labels, prompt, parsing the answer, metrics; shared by everything |
 | `prepare_data.py` | Download, filter, split |
 | `baselines.py` | Most-common-label and TF-IDF + logistic regression |

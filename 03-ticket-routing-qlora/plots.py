@@ -194,7 +194,7 @@ def leak(base, out, dpi):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=RESULTS / "figures")
-    ap.add_argument("--dpi", type=int, default=200)
+    ap.add_argument("--dpi", type=int, default=300)
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     base, tuned, zero = load()
