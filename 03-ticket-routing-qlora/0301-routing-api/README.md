@@ -3,6 +3,8 @@
 Project 03 fine-tunes a model and scores it. This sub-project puts that model
 behind an HTTP endpoint: a ticket goes in, three labels come out.
 
+Blog post: [Serving a fine-tuned model: a ticket-routing API and its load test](https://saeedtaghavi.xyz/blog/ticket-routing-api/)
+
 ```
 POST /route
 {"subject": "Invoice charged twice", "body": "My card was charged twice this month."}
