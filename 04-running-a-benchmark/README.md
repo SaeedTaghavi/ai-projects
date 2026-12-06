@@ -5,7 +5,7 @@ prompt, ask the model, extract the code, and score it with tests the model never
 This project builds each step in plain Python, with no benchmark framework, and then runs
 all 164 HumanEval problems against models served by Ollama.
 
-Blog post: in preparation.
+Blog post: [Running a code benchmark by hand: HumanEval on a local model](https://saeedtaghavi.xyz/blog/running-a-code-benchmark/)
 
 ```mermaid
 flowchart LR

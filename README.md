@@ -10,7 +10,7 @@ plain Python.
 | 01 | [local-llm-stack](01-local-llm-stack/) | Ollama + Open WebUI + nginx: a private chat assistant on one GPU, reachable from your LAN. VRAM vs context window, speed, built-in tools, and open models for coding. | [Running a language model locally](https://saeedtaghavi.xyz/blog/local-llm-stack/) |
 | 02 | [mcp-metabase](02-mcp-metabase/) | Metabase's MCP server behind an nginx reverse proxy, queried through OAuth by local models. Tool-list size, tool-call debugging, and a small model comparison. | [MCP on one machine](https://saeedtaghavi.xyz/blog/local-llms-metabase-mcp/) |
 | 03 | [ticket-routing-qlora](03-ticket-routing-qlora/) | Fine-tuning Qwen2.5-3B with QLoRA to route support tickets as JSON, against the untrained model and a TF-IDF baseline. A leak in the data, a learning curve, and significance tests. | [Fine-tuning a small language model](https://saeedtaghavi.xyz/blog/llm-fine-tuning-ticket-routing/) |
-| 04 | [running-a-benchmark](04-running-a-benchmark/) | HumanEval by hand on a local model: reading the data, building the prompt, calling Ollama's API, extracting the code, and scoring it with hidden tests and Pyright inside a container without network. | In preparation |
+| 04 | [running-a-benchmark](04-running-a-benchmark/) | HumanEval by hand on a local model: reading the data, building the prompt, calling Ollama's API, extracting the code, and scoring it with hidden tests and Pyright inside a container without network. | [Running a code benchmark by hand](https://saeedtaghavi.xyz/blog/running-a-code-benchmark/) |
 
 Read 01 and 02 in order: 02 builds on the ideas in 01. 03 stands on its own. 04 uses the
 Ollama service from 01.
